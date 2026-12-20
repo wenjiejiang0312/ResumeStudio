@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>简历工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202730;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;background:#eef0f3}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}button{border:0;background:none;padding:7px 11px;border-radius:6px;font-weight:550;white-space:nowrap}
+button:hover{background:#f1f3f6}button:disabled{opacity:.35;cursor:default}
+header,.row,.brand,.pc,#previewBar,.cellHead,.tabs,.bar,.toggle{display:flex;align-items:center;gap:10px}
+header{background:white;height:68px;position:relative;padding:0 25px;border-bottom:1px solid #dce0e4;gap:14px;z-index:2}
+.brand{font-size:18px;font-weight:700;letter-spacing:.2px}
+.brand svg{border-radius:9px}
+#status{color:#61706b;font-size:12px}
+select,button.outline{border:1px solid #d9dfe4;background:white;border-radius:7px;padding:8px 12px;font-size:13px}
+select:hover,.outline:hover{border-color:#858e9c}button.primary{background:#e9541a;color:#fff;padding:10px 19px}button.primary:hover{background:#c9410d}
+main{display:grid;grid-template-columns:clamp(404px,37%,570px) 1fr;height:calc(100dvh - 68px)}
+aside{min-height:0;display:flex;flex-direction:column;background:white;border-right:1px solid #dce0e4}
+.tabs{gap:21px;padding:0 23px;border-bottom:1px solid #e4e6ea}
+.tabs button{padding:17px 1px 14px;color:#646d77;border-radius:0;border-bottom:3px solid transparent}
+.tabs button.active{color:#252a30;border-color:#e9541a}
+#fields{padding:20px 24px;overflow:auto;flex:1}
+#fields h2{font-size:17px;margin:0 0 15px}#fields .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:block;font-size:13px;font-weight:600;color:#4c5660;min-width:0}
+.wide{grid-column:1/-1}
+input:not([type=checkbox]),textarea{display:block;background:#fff;border:1px solid #d6dbe0;border-radius:7px;outline:none;width:100%;padding:9px 11px;margin-top:6px;font-size:14px;font-weight:400;color:#1d232b}
+input:focus,textarea:focus{box-shadow:0 0 0 3px #fff0e7;border-color:#ef7a4d}textarea{resize:vertical;min-height:128px;line-height:1.75}
+.toggle{gap:6px;font-weight:450;font-size:13px;cursor:pointer}
+input[type=checkbox]{accent-color:#e9541a;width:15px;height:15px}
+details{border:1px solid #e1e5e8;border-radius:10px;margin:0 0 12px}
+summary{font-size:15px;font-weight:650;cursor:pointer;padding:14px 16px}
+summary span{font-size:12px;float:right;font-weight:500;color:#687380}
+details[open] summary{border-bottom:1px solid #e5e8eb;background:#fafbfc;border-radius:10px 10px 0 0}
+.entry{padding:12px 15px 17px;border-bottom:1px solid #eee}
+.entry .fields{gap:10px!important}
+.cellHead{margin-bottom:7px;gap:3px;color:#6d7580;font-size:13px}.cellHead b{color:#30363d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cellHead button{padding:3px 8px}.cellHead button:last-child:hover{color:#ba3214}
+.add{color:#c74b16;margin:6px;font-size:13px}
+.bottom{padding:11px 14px;border-top:1px solid #e3e6e9;color:#56616e;font-size:13px}
+.right{margin-left:auto}
+#view{min-width:0;min-height:0;display:flex;flex-direction:column}
+#previewBar{padding:12px 25px;color:#46505b;font-size:13px;min-height:53px}#previewBar button{font-size:17px;padding:3px 10px}#previewBar button:hover{background:#fff}
+#previewBar #fit{font-size:13px}
+#canvas{overflow:auto;padding:0 15px 26px;flex:1}
+#sizer{margin:auto;position:relative}
+#pages{width:210mm;transform-origin:top left}
+#count{color:#687380}
+small,.hint{color:#687380;line-height:1.7;font-size:12.5px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 19px;border-radius:10px;background:#20262d;color:white;font-size:14px;z-index:20;max-width:90%}
+.options select{width:100%;display:block;padding:10px;margin:6px 0 21px}
+#mobile{display:none}
+.sheet{font-family:"Microsoft YaHei","Segoe UI",sans-serif;box-sizing:border-box;background:white;position:relative;color:#212326;width:210mm;height:296.8mm;padding:10mm 11.5mm;box-shadow:0 2px 9px #2d354821;line-height:1.54;font-size:var(--size);margin:0 0 20px;overflow-wrap:anywhere}
+.sheet.en{line-height:1.48;font-family:Arial,"Segoe UI","Microsoft YaHei",sans-serif}
+.sheet .block{display:flow-root}
+.sheet h1,.sheet h2,.sheet h3,.sheet p{margin:0}
+.sheet h1{font-size:22pt;line-height:1.27;color:#191b1f;letter-spacing:.01em}
+.sheet .identity,.sheet .degree,.sheet .pt{display:flex;align-items:baseline;justify-content:space-between;gap:.9em}
+.sheet .identity b{font-size:1.12em;color:var(--accent)}
+.sheet .contacts{display:flex;flex-wrap:wrap;margin-top:.65em;color:#4b4e52;font-size:.95em;gap:4px 0}
+.sheet .contacts a{color:inherit;text-decoration:none;line-height:1.2}
+.sheet .contacts a+a{border-left:1px solid #b5b7b9;padding-left:1.05em;margin-left:1.05em}
+.sheet h2{font-size:1.26em;line-height:1.45;color:var(--accent);border-bottom:1.25px solid var(--accent);padding-bottom:.17em;margin:var(--gap) 0 .28em}
+.sheet p,.sheet .line{white-space:pre-line}
+.sheet .line,.sheet .prize,.sheet .degree{display:grid;align-items:baseline;column-gap:1em;padding:.054em 0}
+.sheet .line{grid-template-columns:5.3em 1fr}
+.sheet.en .line{grid-template-columns:10.4em 1fr}
+.sheet .prize{grid-template-columns:3.2em 1fr auto;font-size:.98em}
+.sheet .degree{grid-template-columns:auto 1fr auto}
+.sheet .degree b,.sheet h3{font-size:1.08em}
+.sheet time{font-size:.96em;color:#565b61}
+.sheet .prize strong,.sheet time{max-width:20em;text-align:right}
+.sheet .prize time{text-align:left}
+.sheet .pt{padding-top:.7em;padding-bottom:.15em}
+.sheet h2+.pt{padding-top:0}
+.sheet .bullet{padding:.07em 0 .07em 1.2em;position:relative}
+.sheet .bullet:before{content:"";position:absolute;background:var(--accent);height:.36em;width:.36em;border-radius:50%;top:.69em;left:.14em}
+.sheet .tail{border-bottom:1px solid var(--accent);margin-top:.86em}
+.sheet .continued{font-weight:bold;border-bottom:1px solid #bbc1c5;padding-bottom:.4em;margin-bottom:.5em}
+@media screen and (max-width:820px){
+header{gap:7px;padding:0 12px;height:58px}#status,.brand span,.pc{display:none}
+.brand svg{width:28px}#mobile{display:block;font-size:13px}button.primary,select{font-size:13px;padding:8px}
+main{display:block;height:calc(100dvh - 58px)}aside,#view{height:100%}
+body:not(.preview) #view{position:fixed;left:-200vw;top:0;width:100vw;visibility:hidden}body.preview aside{display:none}
+#fields{padding:17px}.bottom{padding:10px 5px;gap:1px}.tabs{gap:16px}
+#previewBar{gap:3px;padding:8px 12px}
+}
+@page{size:A4 portrait;margin:0}
+@media print{
+html,body,main,#view,#canvas,#sizer,#pages{display:block!important;height:auto!important;width:auto!important;background:white;margin:0;padding:0;overflow:visible;transform:none!important}
+header,aside,#previewBar,#toast{display:none!important}
+.sheet{margin:0;box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet:last-child{break-after:auto}
+}
+</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="33" height="33" viewBox="0 0 34 34"><rect width="34" height="34" fill="#222930"/><path stroke="#fff" stroke-width="2" d="M9 9h16M9 15h13M9 21h9"/><path fill="#ff702f" d="M19 26l6-7 3 3-6 6-4 1z"/></svg><span>简历工作台</span></div>
+ <span id="status"></span>
+ <select class="right" id="language" aria-label="简历语言"><option value="cn">中文简历</option><option value="en">英文简历</option></select>
+ <button id="mobile">预览</button><button class="primary" id="pdf">导出 PDF</button>
+</header>
+<main>
+ <aside>
+ <div class="tabs"><button data-tab="info">个人信息</button><button data-tab="content">简历内容</button><button data-tab="style">排版设置</button></div>
+ <div id="fields"></div>
+ <div class="bar bottom"><button id="backup">备份草稿</button><button id="import">导入草稿</button><input id="file" type="file" accept=".json" hidden style="display:none"><button id="blank" class="right">清空</button><button id="reset">恢复示例</button></div>
+ </aside>
+ <div id="view"><div id="previewBar"><strong>A4 预览</strong><span id="count"></span><button class="right" id="minus" aria-label="缩小">−</button><span id="scale"></span><button id="plus" aria-label="放大">＋</button><button id="fit">适应宽度</button></div>
+ <div id="canvas"><div id="sizer"><div id="pages"></div></div></div></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+/*DATA*/
+</script>
+<script>
+/*EDITOR*/
+</script>
+</body></html>

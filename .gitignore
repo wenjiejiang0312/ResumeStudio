@@ -1,0 +1,11 @@
+.cache/
+dist/
+*.pdf
+*.zip
+*.exe
+*.dll
+*.json
+!src/sample.json
+*.log
+.vscode/
+node_modules/

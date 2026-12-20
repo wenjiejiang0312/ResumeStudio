@@ -1,0 +1,154 @@
+{
+  "cn": {
+    "info": {
+      "name": "林小满",
+      "role": "前端开发工程师",
+      "phone": "",
+      "email": "lin@example.com",
+      "github": "",
+      "web": "example.com",
+      "summary": "关注数据可视化与无障碍体验。参与校园活动平台和图书检索工具开发，负责交互实现、接口联调与端到端测试。"
+    },
+    "education": [
+      [
+        "示例大学",
+        "计算机科学与技术 · 本科",
+        "2022.09 – 2026.06"
+      ]
+    ],
+    "skills": [
+      [
+        "编程语言",
+        "TypeScript、JavaScript、Python"
+      ],
+      [
+        "前端开发",
+        "Vue、React、CSS、SVG、Web Components"
+      ],
+      [
+        "工程工具",
+        "Git、Vite、Playwright、Linux"
+      ]
+    ],
+    "awards": [
+      [
+        "2025",
+        "大学生网页设计竞赛",
+        "省级一等奖"
+      ],
+      [
+        "2024",
+        "校园应用创新大赛",
+        "校级一等奖"
+      ],
+      [
+        "2024",
+        "大学生程序设计挑战赛",
+        "校级二等奖"
+      ]
+    ],
+    "credentials": [
+      [
+        "语言能力",
+        "大学英语六级（CET-6）"
+      ],
+      [
+        "课程培训",
+        "Web 无障碍设计与交互原型实践"
+      ]
+    ],
+    "projects": [
+      [
+        "校园活动平台",
+        "2025.03 – 2025.07",
+        "使用 Vue 和 TypeScript 实现活动检索、报名和签到流程。\n将筛选条件写入地址栏，方便同学直接分享同一组结果。\n使用 Playwright 覆盖名额已满、重复报名和取消报名等场景。"
+      ],
+      [
+        "图书检索助手",
+        "2024.09 – 2024.12",
+        "使用 React 实现关键词检索、馆藏状态筛选和本地收藏功能。\n为检索结果提供键盘导航，并通过读屏提示反馈检索进度和结果数量。"
+      ],
+      [
+        "校园用电数据看板",
+        "2024.03 – 2024.06",
+        "使用 SVG 绘制交互折线图，支持按楼栋和时间段对比用电量。\n提供表格视图与 CSV 下载，便于后续统计分析。"
+      ]
+    ]
+  },
+  "en": {
+    "info": {
+      "name": "Xiaoman Lin",
+      "role": "Frontend Developer",
+      "phone": "",
+      "email": "lin@example.com",
+      "github": "",
+      "web": "example.com",
+      "summary": "Frontend developer interested in data visualization and accessibility. Built interfaces and end-to-end tests for a campus events platform and a library search tool."
+    },
+    "education": [
+      [
+        "Example University",
+        "B.Sc. in Computer Science",
+        "Sep 2022 – Jun 2026"
+      ]
+    ],
+    "skills": [
+      [
+        "Languages",
+        "TypeScript, JavaScript, Python"
+      ],
+      [
+        "Frontend",
+        "Vue, React, CSS, SVG, Web Components"
+      ],
+      [
+        "Tools",
+        "Git, Vite, Playwright, Linux"
+      ]
+    ],
+    "awards": [
+      [
+        "2025",
+        "Student Web Design Competition",
+        "Provincial First Prize"
+      ],
+      [
+        "2024",
+        "Campus App Challenge",
+        "First Prize"
+      ],
+      [
+        "2024",
+        "Student Programming Contest",
+        "Second Prize"
+      ]
+    ],
+    "credentials": [
+      [
+        "Languages",
+        "College English Test Band 6 (CET-6)"
+      ],
+      [
+        "Training",
+        "Web accessibility and interactive prototyping"
+      ]
+    ],
+    "projects": [
+      [
+        "Campus events platform",
+        "Mar – Jul 2025",
+        "Built the search, registration and check-in flows with Vue and TypeScript.\nStored filter selections in the URL so students could share search results.\nTested registration limits, duplicate submissions and cancellations with Playwright."
+      ],
+      [
+        "Library search assistant",
+        "Sep – Dec 2024",
+        "Implemented keyword search, availability filters and local bookmarks in React.\nAdded keyboard navigation and announced result counts to screen readers."
+      ],
+      [
+        "Campus energy dashboard",
+        "Mar – Jun 2024",
+        "Built interactive SVG charts comparing electricity consumption across buildings and time periods.\nAdded tabular views and CSV downloads for further analysis."
+      ]
+    ]
+  }
+}
