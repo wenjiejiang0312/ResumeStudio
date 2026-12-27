@@ -13,7 +13,7 @@ button:active:not(:disabled){transform:translateY(1px)}
 header,.brand,.history,.lang,.split,.row,.bar,.toggle,.cellHead,.save,#previewBar,.zoom,.paperLabel,.actions,.titleRow,.customBar,.strip,.swatches,.cardTitle,.actionsRow,.zone{display:flex;align-items:center}
 header{height:var(--head);padding:0 25px 0 21px;gap:12px;border-bottom:1px solid var(--line);position:relative;z-index:2;background:#fff}
 .brand{gap:11px;font-size:19px;letter-spacing:.6px}
-.brand img{filter:drop-shadow(0 2px 2px #4c7afa20)}
+.brand img{display:block}
 .save{margin-left:9px;gap:6px;color:var(--sub);font-size:12px}
 .save .ico{color:#44b698;width:17px}
 .history{margin-left:auto;padding-right:12px;border-right:1px solid var(--line)}

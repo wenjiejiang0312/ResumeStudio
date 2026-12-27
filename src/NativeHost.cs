@@ -8,8 +8,8 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("简历工作台")]
 [assembly: AssemblyProduct("ResumeStudio")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
 [assembly: AssemblyDescription("离线简历编辑、A4 预览与 PDF 导出")]
 
 // The standalone executable is also the app. Only the redistributables are

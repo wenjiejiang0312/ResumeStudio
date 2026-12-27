@@ -5,6 +5,7 @@ function build(profiles, personal=false, draftKey='resume-studio.public.v1') {
   const assets = {
     STYLE:read('editor.css')+'\n'+read('templates.css'),
     ICON:'data:image/svg+xml;base64,'+Buffer.from(read('app.svg')).toString('base64'),
+    FAVICON:'data:image/svg+xml;base64,'+Buffer.from(read('app-small.svg')).toString('base64'),
     DATA:'const personal='+personal+', draftKey='+JSON.stringify(draftKey).replaceAll('<','\\u003c')+', profiles='+JSON.stringify(profiles).replaceAll('<','\\u003c')+';',
     EDITOR:['icons','markdown','templates','editor'].map(n=>read(n+'.js')).join('\n;\n')
   };
