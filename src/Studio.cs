@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 using System;
 using System.IO;
 using System.Drawing;

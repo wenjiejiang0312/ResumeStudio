@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 'use strict';
 
 // Template identifiers are part of the draft format. Keep them stable.

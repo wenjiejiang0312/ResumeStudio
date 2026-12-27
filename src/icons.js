@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 'use strict';
 // One stroke grid for workspace controls.
 const glyphs={

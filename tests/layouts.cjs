@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 // Run with Node.js and Playwright on a machine with Chrome or Chromium.
 // Set PREVIEW_DIR to keep the A4 screenshots and PDFs for visual inspection.
 const {chromium} = require('playwright');
@@ -14,7 +15,6 @@ async function run() {
     const page = await browser.newPage({viewport:{width:880,height:1200}});
     await page.setContent(`<!doctype html><meta charset="utf-8">
       <style>*{box-sizing:border-box}body{margin:0}#pages{width:210mm}#pdf,#count{display:none}
-      @page{size:A4;margin:0}
       ${read('templates.css')}</style>
       <div id="pages"></div><button id="pdf"></button><span id="count"></span>`);
     await page.addScriptTag({content:read('templates.js')});

@@ -1,0 +1,13 @@
+ResumeStudio · 简历工作台
+Copyright © 2026 wenjiejiang0312
+https://github.com/wenjiejiang0312/ResumeStudio
+
+本声明仅涉及本项目的原创部分。
+
+简历工作台永久免费。下载、使用全部模板、制作和导出简历均不收费。
+用户无须在简历中标注本项目名称或作者，工作台不会向导出的简历添加水印。
+
+源代码公开可查。以上免费使用说明未对源代码的修改、再分发或转售作出额外授权。
+
+第三方组件的版权归各自权利人所有，按其各自许可条款使用。Windows 发行包中的
+LICENSE.txt 和 NOTICE.txt 随 Microsoft Edge WebView2 SDK 提供，仅适用于相应组件。

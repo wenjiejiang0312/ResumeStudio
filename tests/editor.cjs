@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 // Build with node build.cjs --pages, then run with Playwright and Chrome.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
@@ -25,6 +26,12 @@ const folder=process.env.PREVIEW_DIR;
   await click('.sample');await p.keyboard.press('ArrowRight');await click('#next');
   assert.match(await p.locator('#useTemplate').getAttribute('href'),/template=duo/);
   await click('#useTemplate');await p.waitForSelector('#pages .duo-layout');
+  await click('#help');
+  assert.match(await p.locator('#modal').innerText(),/© 2026 wenjiejiang0312/);
+  await p.keyboard.press('Escape');
+  assert.doesNotMatch(await p.locator('#pages').innerText(),/© 2026 wenjiejiang0312/);
+  const print=await p.pdf({preferCSSPageSize:true,printBackground:true});
+  assert.equal(print.toString('latin1').match(/\/Type\s*\/Page\b/g).length,await p.locator('#pages .sheet').count());
   const field=k=>'#fields [data-path="'+k+'"]';
   const snap=()=>p.evaluate(()=>JSON.parse(JSON.stringify(state)));
   const initial=await snap();

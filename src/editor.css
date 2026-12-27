@@ -1,3 +1,4 @@
+/* © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt */
 *{box-sizing:border-box}
 :root{--ink:#17243c;--sub:#64758f;--line:#e2e8f2;--blue:#376df1;--light:#edf4ff;--mint:#56cfae;--head:70px;--rail:78px;--side:clamp(370px,29.4vw,482px);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink)}
 body{margin:0;background:white}
@@ -172,6 +173,9 @@ dialog.wideModal{width:670px}
 dialog dl{margin:20px 0 0}
 dialog dt{font-weight:650;margin-top:15px}
 dialog dd{margin:5px 0 12px;color:#52627e;line-height:1.7}
+.about{padding:13px 15px;border-radius:12px;background:#f2f6ff;display:grid;gap:5px;font-size:12px;color:#4a607e;overflow-wrap:anywhere}
+.about strong{font-size:13px;color:#1e385f}
+.about strong span{font-weight:550;color:#295dc5;margin-left:10px}
 #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:12px;border:1px solid #d5e1f6;background:#fff;color:#273e63;box-shadow:0 6px 28px #23396121;z-index:10;max-width:min(500px,90vw);overflow-wrap:anywhere;display:flex;align-items:center;gap:10px;font-size:13px}
 #toast .ico{color:#27ad89}
 @media(max-width:1120px){

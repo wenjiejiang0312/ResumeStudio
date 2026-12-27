@@ -2,6 +2,8 @@
 
 在浏览器或 Windows 上制作中英文简历。六款模板共用一份内容，边写边预览 A4 排版，导出可选中文字的 PDF。无需注册，编辑器不会将简历上传到服务器。
 
+**永久免费** · 全部模板和导出功能均可免费使用，简历不带水印。
+
 [下载与模板预览](https://wenjiejiang0312.github.io/ResumeStudio/) · [在线编辑](https://wenjiejiang0312.github.io/ResumeStudio/app.html) · [Windows 单文件 EXE](https://github.com/wenjiejiang0312/ResumeStudio/releases/latest/download/ResumeStudio.exe) · [离线 HTML](https://github.com/wenjiejiang0312/ResumeStudio/releases/latest/download/ResumeStudio.html) · [所有版本](https://github.com/wenjiejiang0312/ResumeStudio/releases)
 
 ![新版简历工作台，左侧展示六种排版，右侧预览当前内容](docs/preview.png)
@@ -65,3 +67,9 @@ node build.cjs --pages
 node tests/layouts.cjs
 node tests/editor.cjs
 ```
+
+## 作者与版权
+
+© 2026 wenjiejiang0312
+
+本声明仅涉及简历工作台的原创部分。用户制作、分享和投递简历时无需标注工作台或作者。第三方组件的版权及许可单独保留。详见 [COPYRIGHT.txt](COPYRIGHT.txt)。

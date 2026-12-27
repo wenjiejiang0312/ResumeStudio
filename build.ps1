@@ -1,3 +1,4 @@
+# © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 # Run with PowerShell 7 on Windows x64.
 param(
     [switch]$Test,
@@ -52,7 +53,7 @@ Set-Content -LiteralPath "$work/BuildInfo.cs" -Value $config -Encoding utf8
 $sources = @('src/NativeHost.cs','src/Studio.cs',"$work/BuildInfo.cs") | ForEach-Object { (Resolve-Path -LiteralPath $_).Path }
 $flags = @('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001','/win32icon:src/app.ico',
     "/r:$lib/Microsoft.Web.WebView2.Core.dll","/r:$lib/Microsoft.Web.WebView2.WinForms.dll",
-    "/resource:$html,ResumeStudio.html")
+    "/resource:$html,ResumeStudio.html","/resource:COPYRIGHT.txt,COPYRIGHT.txt")
 if ($Private) { $flags += '/define:PRIVATE' }
 foreach ($file in @("$lib/Microsoft.Web.WebView2.Core.dll","$lib/Microsoft.Web.WebView2.WinForms.dll",
     "$sdk/runtimes/win-x64/native/WebView2Loader.dll","$sdk/LICENSE.txt","$sdk/NOTICE.txt")) {
@@ -61,8 +62,8 @@ foreach ($file in @("$lib/Microsoft.Web.WebView2.Core.dll","$lib/Microsoft.Web.W
 & $compiler @flags "/out:$outputDir/ResumeStudio.exe" @sources
 if ($LASTEXITCODE) { throw 'Failed to build ResumeStudio.exe.' }
 if (!$Private) {
-    Copy-Item -Path "$sdk/LICENSE.txt","$sdk/NOTICE.txt" -Destination dist -Force
-    $package = 'dist/ResumeStudio.exe','dist/ResumeStudio.html','dist/LICENSE.txt','dist/NOTICE.txt'
+    Copy-Item -Path "$sdk/LICENSE.txt","$sdk/NOTICE.txt",'COPYRIGHT.txt' -Destination dist -Force
+    $package = 'dist/ResumeStudio.exe','dist/ResumeStudio.html','dist/COPYRIGHT.txt','dist/LICENSE.txt','dist/NOTICE.txt'
     Compress-Archive -LiteralPath $package -DestinationPath dist/ResumeStudio-Windows-x64.zip -Force
 }
 if ($Test) {

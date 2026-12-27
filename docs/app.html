@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
+<meta name="author" content="wenjiejiang0312">
+<meta name="copyright" content="© 2026 wenjiejiang0312">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>简历工作台</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2Ij4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjMzQ1ZmVhIi8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMyAySDVMNC42IDNINy41VjQuNEg2LjI1TDYuOCA2SDUuMjVMNC43IDQuNEg0TDMuNCA2SDEuNVpNOS40IDJIMTFMMTAuNiAzSDE0VjQuNEgxMi40NUwxMyA2SDExLjVMMTAuOTUgNC40SDEwTDkuNCA2SDcuOFpNMi41IDdINC4zVjguMkgyLjVaTTIuNSA5SDQuM1YxNEgyLjVaTTUuNSA3SDEzLjVWMTRIMTEuNVYxM0gxMlY4LjFINS41Wk01LjUgOUgxMC43VjE0SDUuNVpNNyAxMFYxMUg5LjNWMTBaTTcgMTJWMTNIOS4zVjEyWiIvPgo8L3N2Zz4NCg==">
-<style>*{box-sizing:border-box}
+<style>/* © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt */
+*{box-sizing:border-box}
 :root{--ink:#17243c;--sub:#64758f;--line:#e2e8f2;--blue:#376df1;--light:#edf4ff;--mint:#56cfae;--head:70px;--rail:78px;--side:clamp(370px,29.4vw,482px);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink)}
 body{margin:0;background:white}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -180,6 +183,9 @@ dialog.wideModal{width:670px}
 dialog dl{margin:20px 0 0}
 dialog dt{font-weight:650;margin-top:15px}
 dialog dd{margin:5px 0 12px;color:#52627e;line-height:1.7}
+.about{padding:13px 15px;border-radius:12px;background:#f2f6ff;display:grid;gap:5px;font-size:12px;color:#4a607e;overflow-wrap:anywhere}
+.about strong{font-size:13px;color:#1e385f}
+.about strong span{font-weight:550;color:#295dc5;margin-left:10px}
 #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:12px;border:1px solid #d5e1f6;background:#fff;color:#273e63;box-shadow:0 6px 28px #23396121;z-index:10;max-width:min(500px,90vw);overflow-wrap:anywhere;display:flex;align-items:center;gap:10px;font-size:13px}
 #toast .ico{color:#27ad89}
 @media(max-width:1120px){
@@ -229,7 +235,9 @@ dialog dd{margin:5px 0 12px;color:#52627e;line-height:1.7}
  header,aside,nav,#previewBar,#toast,dialog,dialog::backdrop{display:none!important}
 }
 
+/* © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt */
 /* A4 geometry must remain identical on screen and in the print engine. */
+@page {size:A4 portrait;margin:0}
 .sheet {
   --paper-ink:#212326;
   --tint:color-mix(in srgb,var(--accent) 8%,white);
@@ -411,7 +419,8 @@ dialog dd{margin:5px 0 12px;color:#52627e;line-height:1.7}
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>const personal=false, draftKey="resume-studio.public.v1", profiles={"cn":{"info":{"name":"林小满","role":"前端开发工程师","phone":"","email":"lin@example.com","github":"","web":"example.com","summary":"关注数据可视化与无障碍体验。参与校园活动平台和图书检索工具开发，负责交互实现、接口联调与端到端测试。"},"education":[["示例大学","计算机科学与技术 · 本科","2022.09 – 2026.06"]],"skills":[["编程语言","TypeScript、JavaScript、Python"],["前端开发","Vue、React、CSS、SVG、Web Components"],["工程工具","Git、Vite、Playwright、Linux"]],"awards":[["2025","大学生网页设计竞赛","省级一等奖"],["2024","校园应用创新大赛","校级一等奖"],["2024","大学生程序设计挑战赛","校级二等奖"]],"credentials":[["语言能力","大学英语六级（CET-6）"],["课程培训","Web 无障碍设计与交互原型实践"]],"projects":[["校园活动平台","2025.03 – 2025.07","使用 Vue 和 TypeScript 实现活动检索、报名和签到流程。\n将筛选条件写入地址栏，方便同学直接分享同一组结果。\n使用 Playwright 覆盖名额已满、重复报名和取消报名等场景。"],["图书检索助手","2024.09 – 2024.12","使用 React 实现关键词检索、馆藏状态筛选和本地收藏功能。\n为检索结果提供键盘导航，并通过读屏提示反馈检索进度和结果数量。"],["校园用电数据看板","2024.03 – 2024.06","使用 SVG 绘制交互折线图，支持按楼栋和时间段对比用电量。\n提供表格视图与 CSV 下载，便于后续统计分析。"]]},"en":{"info":{"name":"Xiaoman Lin","role":"Frontend Developer","phone":"","email":"lin@example.com","github":"","web":"example.com","summary":"Frontend developer interested in data visualization and accessibility. Built interfaces and end-to-end tests for a campus events platform and a library search tool."},"education":[["Example University","B.Sc. in Computer Science","Sep 2022 – Jun 2026"]],"skills":[["Languages","TypeScript, JavaScript, Python"],["Frontend","Vue, React, CSS, SVG, Web Components"],["Tools","Git, Vite, Playwright, Linux"]],"awards":[["2025","Student Web Design Competition","Provincial First Prize"],["2024","Campus App Challenge","First Prize"],["2024","Student Programming Contest","Second Prize"]],"credentials":[["Languages","College English Test Band 6 (CET-6)"],["Training","Web accessibility and interactive prototyping"]],"projects":[["Campus events platform","Mar – Jul 2025","Built the search, registration and check-in flows with Vue and TypeScript.\nStored filter selections in the URL so students could share search results.\nTested registration limits, duplicate submissions and cancellations with Playwright."],["Library search assistant","Sep – Dec 2024","Implemented keyword search, availability filters and local bookmarks in React.\nAdded keyboard navigation and announced result counts to screen readers."],["Campus energy dashboard","Mar – Jun 2024","Built interactive SVG charts comparing electricity consumption across buildings and time periods.\nAdded tabular views and CSV downloads for further analysis."]]}};</script>
-<script>'use strict';
+<script>// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
+'use strict';
 // One stroke grid for workspace controls.
 const glyphs={
  cloud:'M7 18H6a4.5 4.5 0 1 1 .8-8.9A6 6 0 0 1 18.5 9a4.5 4.5 0 0 1 .1 9H17 M9 15l2.2 2.2L16 12.5',
@@ -448,6 +457,7 @@ function icon(name) {
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
 
 ;
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 // A text interchange format. Only the fields shown on the current résumé are exported.
 const ResumeMarkdown = (() => {
   'use strict';
@@ -695,6 +705,7 @@ const ResumeMarkdown = (() => {
 })();
 
 ;
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 'use strict';
 
 // Template identifiers are part of the draft format. Keep them stable.
@@ -889,6 +900,7 @@ function render() {
 }
 
 ;
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 'use strict';
 const $=sel=>document.querySelector(sel);
 const native=window.chrome?.webview;
@@ -1356,7 +1368,14 @@ function runAction(id){
 }
 $('#import').onclick=showImport;
 $('#more').onclick=()=>showModal('导出与备份','download','<p class="dialogText">当前为'+languageName()+'简历 · '+safe(template().name)+'</p><div class="actionSet">'+exportOptions()+'</div>');
-$('#help').onclick=()=>showModal('使用帮助','help','<dl><dt>怎样快速编辑？</dt><dd>点击预览里的姓名、项目或要点可定位到相应字段。在「内容」中拖动板块标题可以排序。</dd><dt>如何换模板？</dt><dd>「模板」中点击缩略图即可切换，内容和隐藏设置保持不变。在「排版」中调整字号、间距和主题色。</dd><dt>怎样保存或迁移？</dt><dd>草稿保存在本机。点击「文件」备份 JSON，可在其他设备恢复双语完整草稿。Markdown 只导出当前语言可见文字。</dd><dt>导出 PDF</dt><dd>'+(native?'选择文件位置直接保存。':'在打印窗口选择“另存为 PDF”，纸张 A4、无边距，关闭页眉页脚并开启背景图形。')+'</dd><dt>快捷键</dt><dd>Ctrl + Z 撤销，Ctrl + Shift + Z 重做。Ctrl + S 备份，Ctrl + P 导出 PDF。</dd></dl><div class="strip">'+icon('lock')+'ResumeStudio 2.0 · 草稿不会上传到服务器</div>');
+$('#help').onclick=()=>showModal('使用帮助','help',
+ '<dl><dt>怎样快速编辑？</dt><dd>点击预览里的姓名、项目或要点可定位到相应字段。在「内容」中拖动板块标题可以排序。</dd>'+
+ '<dt>如何换模板？</dt><dd>在「模板」中点击缩略图即可切换，内容和隐藏设置保持不变。在「排版」中调整字号、间距和主题色。</dd>'+
+ '<dt>怎样保存或迁移？</dt><dd>草稿保存在本机。点击「文件」备份 JSON，可在其他设备恢复双语完整草稿。Markdown 只导出当前语言可见文字。</dd>'+
+ '<dt>导出 PDF</dt><dd>'+(native?'选择文件位置直接保存。':'在打印窗口选择“另存为 PDF”，纸张 A4、无边距，关闭页眉页脚并开启背景图形。')+'</dd>'+
+ '<dt>快捷键</dt><dd>Ctrl + Z 撤销，Ctrl + Shift + Z 重做。Ctrl + S 备份，Ctrl + P 导出 PDF。</dd></dl>'+
+ '<div class="about"><strong>ResumeStudio 2.0.2<span>永久免费</span></strong>'+
+ '<span>© 2026 wenjiejiang0312</span><span>草稿只保存在本机，导出的简历不含水印。</span></div>');
 $('#language').onchange=e=>{lang=e.target.value;openKey='';lastField='';form();update();$('#canvas').scrollTop=0};
 for(const [id,step]of [['plus',.1],['minus',-.1],['fit',0],['fitPage',-1],['scale',1]]){
  $('#'+id).onclick=()=>{

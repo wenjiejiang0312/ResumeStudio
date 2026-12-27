@@ -1,4 +1,6 @@
+/* © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt */
 /* A4 geometry must remain identical on screen and in the print engine. */
+@page {size:A4 portrait;margin:0}
 .sheet {
   --paper-ink:#212326;
   --tint:color-mix(in srgb,var(--accent) 8%,white);

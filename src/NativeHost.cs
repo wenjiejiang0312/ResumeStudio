@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 using System;
 using System.IO;
 using System.Linq;
@@ -8,8 +9,9 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("简历工作台")]
 [assembly: AssemblyProduct("ResumeStudio")]
-[assembly: AssemblyVersion("2.0.1.0")]
-[assembly: AssemblyFileVersion("2.0.1.0")]
+[assembly: AssemblyCopyright("© 2026 wenjiejiang0312")]
+[assembly: AssemblyVersion("2.0.2.0")]
+[assembly: AssemblyFileVersion("2.0.2.0")]
 [assembly: AssemblyDescription("离线简历编辑、A4 预览与 PDF 导出")]
 
 // The standalone executable is also the app. Only the redistributables are
@@ -34,7 +36,7 @@ static class NativeHost {
     public static readonly string Runtime = Path.Combine(Root, "Runtime", BuildInfo.SdkVersion);
     static readonly string[] Assets = {
         "Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.WinForms.dll",
-        "WebView2Loader.dll", "LICENSE.txt", "NOTICE.txt"
+        "WebView2Loader.dll", "LICENSE.txt", "NOTICE.txt", "COPYRIGHT.txt"
     };
 
     public static Stream Resource(string name) {

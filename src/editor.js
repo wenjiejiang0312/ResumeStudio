@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 'use strict';
 const $=sel=>document.querySelector(sel);
 const native=window.chrome?.webview;
@@ -465,7 +466,14 @@ function runAction(id){
 }
 $('#import').onclick=showImport;
 $('#more').onclick=()=>showModal('导出与备份','download','<p class="dialogText">当前为'+languageName()+'简历 · '+safe(template().name)+'</p><div class="actionSet">'+exportOptions()+'</div>');
-$('#help').onclick=()=>showModal('使用帮助','help','<dl><dt>怎样快速编辑？</dt><dd>点击预览里的姓名、项目或要点可定位到相应字段。在「内容」中拖动板块标题可以排序。</dd><dt>如何换模板？</dt><dd>「模板」中点击缩略图即可切换，内容和隐藏设置保持不变。在「排版」中调整字号、间距和主题色。</dd><dt>怎样保存或迁移？</dt><dd>草稿保存在本机。点击「文件」备份 JSON，可在其他设备恢复双语完整草稿。Markdown 只导出当前语言可见文字。</dd><dt>导出 PDF</dt><dd>'+(native?'选择文件位置直接保存。':'在打印窗口选择“另存为 PDF”，纸张 A4、无边距，关闭页眉页脚并开启背景图形。')+'</dd><dt>快捷键</dt><dd>Ctrl + Z 撤销，Ctrl + Shift + Z 重做。Ctrl + S 备份，Ctrl + P 导出 PDF。</dd></dl><div class="strip">'+icon('lock')+'ResumeStudio 2.0 · 草稿不会上传到服务器</div>');
+$('#help').onclick=()=>showModal('使用帮助','help',
+ '<dl><dt>怎样快速编辑？</dt><dd>点击预览里的姓名、项目或要点可定位到相应字段。在「内容」中拖动板块标题可以排序。</dd>'+
+ '<dt>如何换模板？</dt><dd>在「模板」中点击缩略图即可切换，内容和隐藏设置保持不变。在「排版」中调整字号、间距和主题色。</dd>'+
+ '<dt>怎样保存或迁移？</dt><dd>草稿保存在本机。点击「文件」备份 JSON，可在其他设备恢复双语完整草稿。Markdown 只导出当前语言可见文字。</dd>'+
+ '<dt>导出 PDF</dt><dd>'+(native?'选择文件位置直接保存。':'在打印窗口选择“另存为 PDF”，纸张 A4、无边距，关闭页眉页脚并开启背景图形。')+'</dd>'+
+ '<dt>快捷键</dt><dd>Ctrl + Z 撤销，Ctrl + Shift + Z 重做。Ctrl + S 备份，Ctrl + P 导出 PDF。</dd></dl>'+
+ '<div class="about"><strong>ResumeStudio 2.0.2<span>永久免费</span></strong>'+
+ '<span>© 2026 wenjiejiang0312</span><span>草稿只保存在本机，导出的简历不含水印。</span></div>');
 $('#language').onchange=e=>{lang=e.target.value;openKey='';lastField='';form();update();$('#canvas').scrollTop=0};
 for(const [id,step]of [['plus',.1],['minus',-.1],['fit',0],['fitPage',-1],['scale',1]]){
  $('#'+id).onclick=()=>{

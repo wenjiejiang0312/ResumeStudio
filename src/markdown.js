@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 // A text interchange format. Only the fields shown on the current résumé are exported.
 const ResumeMarkdown = (() => {
   'use strict';

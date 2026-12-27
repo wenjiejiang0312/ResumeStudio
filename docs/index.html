@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="author" content="wenjiejiang0312">
+  <meta name="copyright" content="© 2026 wenjiejiang0312">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="简历工作台 ResumeStudio，支持 6 套中英文简历模板、实时 A4 预览、Markdown 导入导出与 PDF 导出。下载 Windows 单文件版或直接在浏览器编辑。">
   <meta name="theme-color" content="#f6fbff">
@@ -76,6 +78,8 @@
     footer .brand{font-size:16px;color:var(--ink);letter-spacing:0}
     footer .brand img{width:28px}
     .footlinks{gap:24px}
+    .credit{font-size:13px;line-height:1.8;text-align:center;overflow-wrap:anywhere}
+    .credit a{display:block;font-size:12px;color:#355da9}
     body:has(dialog[open]){overflow:hidden}
     dialog{border:0;border-radius:19px;padding:0;width:min(92vw,640px,calc((100dvh - 150px)*.707 + 30px));min-width:min(340px,92vw);background:#fff;box-shadow:0 22px 90px #0b24474a;color:var(--ink)}
     #useTemplate{margin:0 15px 15px;height:43px;font-size:14px}
@@ -131,9 +135,9 @@
     </nav>
     <section class="hero wrap" aria-labelledby="title">
       <div>
-        <a class="version" href="https://github.com/wenjiejiang0312/ResumeStudio/releases/tag/v2.0.1">ResumeStudio <span>v2.0.1</span></a>
+        <a class="version" href="https://github.com/wenjiejiang0312/ResumeStudio/releases/tag/v2.0.2">ResumeStudio <span>v2.0.2</span></a>
         <h1 id="title">专心写经历，<br><strong>轻松排好简历<svg viewBox="0 0 355 21" aria-hidden="true"><path d="M5 16Q148-3 348 10" stroke="#80ebce" stroke-width="9" stroke-linecap="round" fill="none"/></svg></strong></h1>
-        <p class="lead">用 6 套模板编辑中英文简历，实时预览 A4 排版。支持 Markdown 导入导出，草稿保存在本机。</p>
+        <p class="lead">用 6 套模板编辑中英文简历，实时预览 A4 排版。支持 Markdown 导入导出，草稿保存在本机。全部功能永久免费。</p>
         <div class="actions">
           <a class="cta primary" href="https://github.com/wenjiejiang0312/ResumeStudio/releases/latest/download/ResumeStudio.exe">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h9v9h-9zM0 11h9v9H0zM11 11h9v9h-9z"/></svg>
@@ -186,6 +190,7 @@
 </main>
 <footer>
   <div class="wrap"><a class="brand" href="./"><img src="./icon.png?v=201" alt="">ResumeStudio</a>
+    <div class="credit">© 2026 wenjiejiang0312<a href="https://github.com/wenjiejiang0312/ResumeStudio/blob/main/COPYRIGHT.txt">版权与免费使用说明</a></div>
     <div class="footlinks"><a href="./app.html">网页版</a><a href="https://github.com/wenjiejiang0312/ResumeStudio/releases">版本记录</a><a href="https://github.com/wenjiejiang0312/ResumeStudio">GitHub</a></div>
   </div>
 </footer>

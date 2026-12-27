@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');

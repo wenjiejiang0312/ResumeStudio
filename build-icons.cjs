@@ -1,3 +1,4 @@
+// © 2026 wenjiejiang0312 · ResumeStudio · See COPYRIGHT.txt
 // Optional. Rebuild the checked-in website and Windows assets after editing the SVGs.
 // Run npm install --no-save --package-lock=false sharp, then node build-icons.cjs.
 const sharp = require('sharp');
