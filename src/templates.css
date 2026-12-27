@@ -1,0 +1,147 @@
+/* A4 geometry must remain identical on screen and in the print engine. */
+.sheet {
+  --paper-ink:#212326;
+  --tint:color-mix(in srgb,var(--accent) 8%,white);
+  --rule:color-mix(in srgb,var(--accent) 23%,white);
+  position:relative;
+  box-sizing:border-box;
+  width:210mm;
+  height:296.8mm;
+  padding:10mm 11.5mm;
+  margin:0 0 20px;
+  background:white;
+  box-shadow:0 2px 10px #25447816;
+  color:var(--paper-ink);
+  font:var(--size)/1.54 "Microsoft YaHei","Segoe UI",sans-serif;
+  text-align:left;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  letter-spacing:normal;
+}
+.sheet.en {line-height:1.48;font-family:Arial,"Segoe UI","Microsoft YaHei",sans-serif}
+.sheet .paper-flow {position:relative;height:100%;display:flow-root}
+.sheet .block,.sheet .paper-body {display:flow-root;min-width:0}
+.sheet h1,.sheet h2,.sheet h3,.sheet p {margin:0;padding:0;letter-spacing:normal}
+.sheet h1 {font-size:22pt;line-height:1.27;color:#191b1f;letter-spacing:.01em}
+.sheet .identity,.sheet .pt {display:flex;align-items:baseline;justify-content:space-between;gap:.9em}
+.sheet .identity b {font-size:1.12em;color:var(--accent)}
+.sheet .contacts {display:flex;flex-wrap:wrap;margin-top:.65em;color:#4b4e52;font-size:.95em;gap:4px 0}
+.sheet .contacts a {display:flex;gap:.38em;max-width:100%;color:inherit;text-decoration:none;line-height:1.25}
+.sheet .contacts a+a {border-left:1px solid #b5b7b9;padding-left:1.05em;margin-left:1.05em}
+.sheet .contacts svg {display:none;color:var(--accent);width:1.08em;height:1.08em;margin-top:.09em;flex:none;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sheet h2 {font-size:1.26em;line-height:1.45;color:var(--accent);border-bottom:1.25px solid var(--accent);padding-bottom:.17em;margin:var(--gap) 0 .28em}
+.sheet p,.sheet .line {white-space:pre-line;text-wrap:pretty}
+.sheet .line,.sheet .prize,.sheet .degree {display:grid;align-items:baseline;column-gap:1em;padding:.054em 0}
+.sheet .line {grid-template-columns:5.3em minmax(0,1fr)}
+.sheet.en .line {grid-template-columns:10.4em minmax(0,1fr)}
+.sheet .prize {grid-template-columns:minmax(3.2em,max-content) minmax(0,1fr) auto;font-size:.98em}
+.sheet .prize.undated {grid-template-columns:minmax(0,1fr) auto}
+.sheet .degree {grid-template-columns:auto minmax(0,1fr) auto}
+.sheet .degree b {max-width:16em}
+.sheet .degree b,.sheet h3 {font-size:1.08em}
+.sheet time {font-size:.96em;color:#565b61}
+.sheet .prize strong,.sheet time {max-width:20em;text-align:right}
+.sheet .prize time {text-align:left;max-width:14em}
+.sheet .prize strong {max-width:14em}
+.sheet .pt {padding-top:.7em;padding-bottom:.15em}
+.sheet .pt time {flex-shrink:0;max-width:45%}
+.sheet .section-start .pt {padding-top:0}
+.sheet .prose {padding:.05em 0}
+.sheet .bullet {padding:.07em 0 .07em 1.2em;position:relative}
+.sheet .bullet:not(.carry)::before {content:"";position:absolute;background:var(--accent);height:.36em;width:.36em;border-radius:50%;top:.69em;left:.14em}
+.sheet .tail {border-bottom:1px solid var(--accent);margin-top:.86em}
+.sheet .continued {font-weight:bold;border-bottom:1px solid var(--rule);color:var(--accent);padding-bottom:.4em;margin-bottom:.5em}
+
+/* Breeze — broad tinted masthead, quiet contact icons, compact flag headings. */
+.sheet[data-template=breeze] {padding-top:9mm}
+.sheet[data-template=breeze] .block[data-section=info] {
+  position:relative;
+  background:var(--tint);
+  box-shadow:11.5mm 0 var(--tint),-11.5mm 0 var(--tint);
+  margin:-9mm 0 .42em;
+  padding:9.3mm 0 6.5mm;
+}
+.sheet[data-template=breeze] .block[data-section=info]::before {
+  content:"";position:absolute;inset:0 0 auto;height:1.3mm;
+  background:var(--accent);
+  box-shadow:11.5mm 0 var(--accent),-11.5mm 0 var(--accent);
+}
+.sheet[data-template=breeze] h1 {font-size:24pt;color:color-mix(in srgb,var(--accent) 55%,#102037)}
+.sheet[data-template=breeze] .contacts {gap:.28em 1.35em;margin-top:.8em}
+.sheet[data-template=breeze] .contacts a+a {border-left:0;margin-left:0;padding-left:0}
+.sheet:is([data-template=breeze],[data-template=duo]) .contacts svg {display:block}
+.sheet[data-template=breeze] h2 {border:0;display:flex;align-items:center;gap:.48em;font-size:1.2em;padding:0;margin-bottom:.32em}
+.sheet[data-template=breeze] h2::before {content:"";width:.26em;height:.94em;flex:none;background:var(--accent);border-radius:.06em}
+.sheet[data-template=breeze] h2::after {content:"";background:var(--rule);height:1px;flex:1}
+.sheet[data-template=breeze] .prize strong {color:var(--accent)}
+
+/* Duo — one full-height first-page rail. Further pages use the entire sheet. */
+.sheet.duo-layout {display:grid;grid-template-columns:65mm 145mm;grid-template-rows:100%;padding:0}
+.sheet.duo-layout .paper-side {background:var(--tint);padding:11.5mm 6.7mm 10mm 7.7mm;min-width:0}
+.sheet.duo-layout .paper-main {padding:10mm 9.5mm 10mm 8.5mm;min-width:0}
+.sheet[data-template=duo] h2 {border-bottom:0;padding:0;font-size:1.19em;margin:calc(var(--gap)*1.3) 0 .37em}
+.sheet[data-template=duo] .paper-main h2 {display:flex;align-items:center;gap:.7em}
+.sheet[data-template=duo] .paper-main h2::after {content:"";height:1px;background:var(--rule);flex:1}
+.sheet[data-template=duo] .paper-flow>.section-start:first-child h2 {margin-top:0}
+.sheet.duo-layout .paper-side .identity {display:block}
+.sheet.duo-layout .paper-side h1 {font-size:21pt;line-height:1.25}
+.sheet.duo-layout .paper-side .identity b {display:block;font-size:1.03em;margin-top:.45em}
+.sheet.duo-layout .paper-side .contacts {flex-direction:column;gap:.6em;font-size:.89em;margin-top:1.3em}
+.sheet.duo-layout .paper-side .contacts a+a {margin:0;padding:0;border:0}
+.sheet.duo-layout .paper-side h2 {border-bottom:1px solid var(--rule);padding-bottom:.2em;margin-top:calc(var(--gap)*1.65)}
+.sheet.duo-layout .paper-side :is(.line,.degree) {display:grid;grid-template-columns:100%;gap:.1em;margin-bottom:.42em}
+.sheet.duo-layout .paper-side .degree time {text-align:left}
+.sheet.duo-layout .paper-side .line span {font-size:.95em}
+.sheet.duo-layout .paper-main {line-height:1.62}
+.sheet.duo-layout .paper-main h2 {margin-top:calc(var(--gap)*1.85);margin-bottom:.54em}
+.sheet.duo-layout .paper-main .block:not(.section-start) .pt {padding-top:1.08em}
+.sheet.duo-layout .paper-main .prize {column-gap:.6em;padding-block:.17em}
+.sheet.duo-layout .paper-main .prize time {max-width:7em}
+.sheet.duo-layout .paper-main .prize strong {max-width:11em}
+
+/* Folio — restrained, centered serif typography and hairline rules. */
+.sheet[data-template=folio] {font-family:"Times New Roman","SimSun","Songti SC",serif;line-height:1.57;color:#262123}
+.sheet[data-template=folio] .block[data-section=info] {padding:0 0 .95em;border-bottom:3px double var(--accent);text-align:center}
+.sheet[data-template=folio] .identity {display:block}
+.sheet[data-template=folio] h1 {font-size:24pt;letter-spacing:.065em}
+.sheet[data-template=folio] .identity b {display:block;margin-top:.22em;font-size:1.04em;font-weight:500;letter-spacing:.075em}
+.sheet[data-template=folio] .contacts {justify-content:center;margin-top:.38em}
+.sheet[data-template=folio] h2 {display:flex;align-items:center;gap:1em;text-align:center;border:0;font-size:1.2em;letter-spacing:.075em;padding-bottom:0;font-variant:small-caps}
+.sheet[data-template=folio] h2::before,.sheet[data-template=folio] h2::after {content:"";height:1px;flex:1;background:var(--rule)}
+.sheet[data-template=folio] .tail {border-bottom:3px double var(--accent)}
+.sheet[data-template=folio] .bullet:not(.carry)::before {border-radius:0;transform:rotate(45deg);height:.29em;width:.29em;top:.66em}
+
+/* Margin — section titles share the baseline of their first body row. */
+.sheet[data-template=margin] .block:not([data-section=info]) {display:grid;grid-template-columns:32mm minmax(0,1fr);column-gap:6mm;align-items:baseline}
+.sheet[data-template=margin] .block:not([data-section=info]) .paper-body {grid-column:2}
+.sheet[data-template=margin] .section-start {margin-top:calc(var(--gap)*1.3);border-top:1px solid var(--rule);padding-top:var(--gap)}
+.sheet[data-template=margin] .section-start:first-child {border:0;padding-top:0;margin-top:0}
+.sheet[data-template=margin] h2 {grid-column:1;align-self:baseline;border:0;margin:0;padding:0;font-size:1.08em}
+.sheet[data-template=margin] h1 {color:var(--accent)}
+.sheet[data-template=margin] .identity b {color:var(--paper-ink)}
+.sheet[data-template=margin] .contacts {margin-top:.5em}
+.sheet[data-template=margin] .degree {grid-template-columns:1fr auto;gap:0 1em}
+.sheet[data-template=margin] .degree b {max-width:none}
+.sheet[data-template=margin] .degree time {grid-row:1;grid-column:2}
+.sheet[data-template=margin] .degree span {grid-column:1/-1}
+.sheet[data-template=margin] .prize {column-gap:.65em}
+.sheet[data-template=margin] .prize time {max-width:8em}
+.sheet[data-template=margin] .prize strong {max-width:10em}
+
+/* Timeline — section markers and a slim connecting rule. */
+.sheet[data-template=timeline] .block[data-section=info] {margin:0 0 .2em;padding-left:1.76em}
+.sheet[data-template=timeline] .identity {justify-content:flex-start;flex-wrap:wrap;gap:.1em 1em}
+.sheet[data-template=timeline] .block:not([data-section=info]) {position:relative;padding-left:1.76em}
+.sheet[data-template=timeline] .block:not([data-section=info])::before {content:"";position:absolute;left:.45em;top:0;bottom:-1px;border-left:1px solid var(--rule)}
+.sheet[data-template=timeline] .section-start:is(:first-child,[data-section=info]+.section-start,.continued+.section-start)::before {top:calc(1.2*var(--gap) + .8em)}
+.sheet[data-template=timeline] h2 {position:relative;border:0;margin-bottom:.24em;font-size:1.2em;padding-bottom:0}
+.sheet[data-template=timeline] h2::before {content:"";position:absolute;width:.53em;height:.53em;border:2px solid var(--accent);border-radius:50%;background:white;box-sizing:border-box;left:-1.326em;top:.43em}
+.sheet[data-template=timeline] .bullet:not(.carry)::before {width:.4em;height:1px;border-radius:0;top:.84em}
+.sheet[data-template=timeline] time {color:var(--accent)}
+
+@media print {
+  /* Keep stacked heading backgrounds and bullet markers in document order. */
+  .sheet .block {position:relative;isolation:isolate}
+  .sheet {margin:0;box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sheet:last-child {break-after:auto}
+}
